@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "TL;DR Tube",
+  "version": "1.0.0",
+  "description": "On YouTube watch pages, fetch the transcript and summarize it locally with Chrome’s built-in AI.",
+  "permissions": ["scripting", "activeTab"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://*.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["content.js"],
+      "css": ["sidepanel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["bridge.js"],
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ]
+}
